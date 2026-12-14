@@ -13,9 +13,9 @@ beforeEach(function (): void {
     config(['view.paths' => [__DIR__.'/../resources/stubs']]);
     View::replaceNamespace('errors', [__DIR__.'/../resources/stubs/errors']);
 
-    Route::get('/boom', fn () => throw new RuntimeException('SQLSTATE secret'));
+    Route::get('/boom', fn (): never => throw new RuntimeException('SQLSTATE secret'));
     Route::get('/forbidden', fn () => abort(403, 'Plan 17 belongs to another group'));
-    Route::get('/missing-model', fn () => throw (new ModelNotFoundException)->setModel('Secret\\Ledger', [17]));
+    Route::get('/missing-model', fn (): never => throw (new ModelNotFoundException)->setModel('Secret\\Ledger', [17]));
     Route::get('/expired', fn () => abort(419));
 });
 

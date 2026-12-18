@@ -44,6 +44,12 @@ it('puts the server and project codes before 10 characters from the Crockford al
     expect(RequestId::assign())->toMatch('/^SRVAPP-[0-9A-HJKMNP-TV-Z]{10}$/');
 });
 
+it('uses every character of the Crockford alphabet', function (): void {
+    $characters = implode('', array_map(fn (): string => substr(RequestId::assign(), -10), range(1, 200)));
+
+    expect(count_chars($characters, 3))->toBe('0123456789ABCDEFGHJKMNPQRSTVWXYZ');
+});
+
 it('assigns a new ID each time and reads it back', function (): void {
     $first = RequestId::assign();
     $second = RequestId::assign();
